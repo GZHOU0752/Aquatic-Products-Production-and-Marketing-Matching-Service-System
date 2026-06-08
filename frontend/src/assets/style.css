@@ -1,0 +1,170 @@
+/* ============ 粤西水产产销对接 — 深海蓝设计系统 ============ */
+:root {
+  /* 品牌色阶 */
+  --primary: #2563eb;
+  --primary-deep: #1d4ed8;
+  --primary-dark: #1e40af;
+  --primary-light: #60a5fa;
+  --primary-pale: #93c5fd;
+  --primary-bg: #eff6ff;
+  --primary-bg-deep: #dbeafe;
+
+  /* 文字 */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  /* 表面 */
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --border: #e2e8f0;
+
+  /* 排版层级 — 1.2 倍递进 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+
+  /* 间距层级 — 4px 基准 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* 过渡 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+/* ============ 基础重置 ============ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  color: var(--text-primary);
+  background: url('/背景.jpg') center/cover fixed;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(248, 250, 252, 0.85);
+  z-index: -1;
+}
+
+a { color: var(--primary); text-decoration: none; transition: color var(--duration-fast) var(--ease-out); }
+a:hover { color: var(--primary-deep); }
+
+h1, h2, h3 { text-wrap: balance; }
+
+/* ============ Element Plus 覆盖 ============ */
+:root {
+  --el-color-primary: var(--primary);
+  --el-color-primary-light-3: var(--primary-light);
+  --el-color-primary-dark-2: var(--primary-dark);
+  --el-color-primary-light-5: var(--primary-pale);
+  --el-color-primary-light-9: var(--primary-bg);
+  --el-border-radius-base: 8px;
+}
+
+.el-menu { border-right: none !important; }
+.el-tag { font-weight: 500; }
+.el-button--primary { font-weight: 500; }
+.el-pagination .el-pager li.is-active { background-color: var(--primary) !important; }
+
+.el-card {
+  border-radius: var(--radius) !important;
+  border-color: var(--border) !important;
+  /* 不使用 border+shadow 组合，只用 border */
+  box-shadow: none !important;
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+.el-card:hover { border-color: var(--primary-pale) !important; }
+
+/* 下拉菜单统一蓝色调 */
+.el-dropdown-menu__item:hover { background-color: var(--primary-bg) !important; color: var(--primary-dark) !important; }
+.el-dropdown-menu__item a { color: var(--text-primary); display: block; }
+.el-dropdown-menu__item a:hover { color: var(--primary-dark); }
+
+/* Radio Button */
+.el-radio-button__inner { color: var(--primary-light) !important; }
+.el-radio-button__inner:hover { color: var(--primary) !important; }
+.el-radio-button.is-active .el-radio-button__inner {
+  background-color: var(--primary-light) !important;
+  border-color: var(--primary-light) !important;
+  color: #fff !important;
+}
+
+/* Tabs */
+.el-tabs__item.is-active { color: var(--primary-dark); font-weight: 600; }
+.el-tabs__active-bar { background-color: var(--primary) !important; }
+.el-tabs__item:hover { color: var(--primary); }
+
+/* ============ 通用布局 ============ */
+.page-container { max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-4); }
+.page-header { margin-bottom: var(--space-8); }
+.page-title { font-size: var(--text-3xl); font-weight: 700; color: var(--text-primary); margin-bottom: var(--space-2); }
+.page-subtitle { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.5; }
+
+/* 区块标题 */
+.section-title {
+  font-size: var(--text-xl); font-weight: 700; color: var(--text-primary);
+  margin-bottom: var(--space-5); padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: var(--space-2);
+  letter-spacing: -0.01em;
+}
+
+/* 卡片网格 */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-5); }
+
+/* 品类标签 */
+.tag-cat { color: var(--primary-dark); background: var(--primary-bg); border-color: var(--primary-pale); }
+
+/* 价格强调 */
+.price-num { color: var(--primary-dark); font-weight: 700; }
+
+/* 搜索栏 */
+.search-bar { display: flex; gap: var(--space-3); margin-bottom: var(--space-6); flex-wrap: wrap; }
+
+/* Hero */
+.hero-section {
+  background: linear-gradient(135deg, rgba(15,30,60,0.85) 0%, rgba(20,50,120,0.8) 100%);
+  color: #fff; padding: var(--space-16) 0 100px; position: relative; overflow: hidden;
+}
+.hero-section::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 44px; background: var(--bg-page); border-radius: 50% 50% 0 0;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ============ 动效 ============ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
